@@ -400,6 +400,7 @@ use Illuminate\Support\Str;
            }
            }'>
       <div class="swiper-wrapper">
+         <?php if(isset($slider) && is_iterable($slider)): ?>
          <?php $__currentLoopData = $slider; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sl): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
          <?php
          $slider_data = json_decode($sl->content);
@@ -427,7 +428,7 @@ use Illuminate\Support\Str;
             </div>
          </div>
          <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-
+         <?php endif; ?>
       </div>
       <div class="swiper-arrow-style-01 swiper-next swiper-next-01"><i class="bi bi-chevron-right"></i></div>
       <div class="swiper-arrow-style-01 swiper-prev swiper-prev-01"><i class="bi bi-chevron-left"></i></div>
@@ -471,7 +472,7 @@ use Illuminate\Support\Str;
             </div>
          </div>
          <div class="row justify-content-center gy-4">
-
+            <?php if(isset($categories) && is_iterable($categories)): ?>
             <?php $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $cat): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 
             <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.1s">
@@ -482,6 +483,7 @@ use Illuminate\Support\Str;
 
 
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            <?php endif; ?>
 
          </div>
    </section>
@@ -538,10 +540,10 @@ use Illuminate\Support\Str;
             <div class=" swiper-wrapper">
 
 
-               <?php if($featured_courses->count() > 0): ?>
+               <?php if(isset($featured_courses) && is_iterable($featured_courses) && $featured_courses->count() > 0): ?>
                <?php $__currentLoopData = $featured_courses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $course): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 
-               <div class="swiper-slide wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.1s">
+                <div class="swiper-slide wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.1s">
                   <div class="card hover-scale overflow-hidden hover-top">
                      <div class="position-relative hover-scale-in">
                         <a href="<?php echo e(route('courses.show', [$course->slug])); ?>">
@@ -569,10 +571,10 @@ use Illuminate\Support\Str;
 
                            <?php $bd = Board::find($course->board_id); ?>
 
-<?php
-$catx = Category::find($course->category->parent);
+                          <?php
+                            $catx = Category::find($course->category->parent);
 
-?>
+                            ?>
                            <?php if($bd): ?>
                            <?php echo e($bd->name); ?><div class="dot"></div>
                           <?php else: ?>
@@ -598,7 +600,7 @@ $catx = Category::find($course->category->parent);
                      </div>
                      
                      <div class="card-footer" style="display: flex;
-    align-items: center;">
+                       align-items: center;">
 
 
                         <?php
@@ -752,7 +754,7 @@ $catx = Category::find($course->category->parent);
                "fa fa-chalkboard-user", "fa fa-video", "bi bi-microsoft-teams", "fa fa-rectangle-list", "fa fa-group-arrows-rotate", "fa fa-compress"
             );
             ?>
-
+            <?php if(isset($irls) && is_iterable($irls)): ?>
             <?php $__currentLoopData = $irls; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $k=>$ir): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <div class="col-md-4 col-sm-12 col-12 mb-3">
                <div class="d-flex bg-body shadow-sm p-3 rounded-3">
@@ -763,9 +765,11 @@ $catx = Category::find($course->category->parent);
                </div>
             </div>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            <?php endif; ?>
 
 
          </div>
+         
       </div>
 
    </section>
@@ -1005,6 +1009,7 @@ $catx = Category::find($course->category->parent);
  }
              </style>
             <div class="swiper-wrapper">
+               <?php if(isset($testimonials) && is_iterable($testimonials)): ?>
                <?php $__currentLoopData = $testimonials; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $te): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                <div class="swiper-slide">
                   <div class="border text-center mt-5 mb-4 rounded-3">
@@ -1030,8 +1035,8 @@ $catx = Category::find($course->category->parent);
                   </div>
                </div>
                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+               <?php endif; ?>
            
-
                
                <div class="swiper-pagination position-relative mt-2"></div>
             </div>
@@ -1083,10 +1088,12 @@ $catx = Category::find($course->category->parent);
                            ?>
                            <select class="form-control form-select courseCategory l1 <?php if($errors->has('course_id')): ?> is-invalid <?php endif; ?>" required id="courseCategory">
                               <option value="">Select Course Category</option>
+                              <?php if(isset($cats1) && is_iterable($cats1)): ?>
                               <?php $__currentLoopData = $cats1; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $ct): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                               <option value="<?php echo e($ct->id); ?>"><?php echo e($ct->name); ?></option>
 
                               <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                              <?php endif; ?>
 
                            </select>
                            <?php if($errors->has('course_id')): ?>
@@ -1175,7 +1182,7 @@ $catx = Category::find($course->category->parent);
            }
            }'>
             <div class=" swiper-wrapper">
-
+               <?php if(isset($tutors) && is_iterable($tutors)): ?>
                <?php $__currentLoopData = $tutors; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 
                <?php
@@ -1198,7 +1205,7 @@ $catx = Category::find($course->category->parent);
 
                      <?php endif; ?>
 
-                     <?php if($tp): ?>
+                     <?php if($tp && isset($tp->star_rating)): ?>
                      <br>
                      <?php for($i=1;$i<=$tp->star_rating;$i++): ?>
                         <i class="bi-star-fill text-warning"></i>
@@ -1209,12 +1216,7 @@ $catx = Category::find($course->category->parent);
 
                            <?php endif; ?>
 
-                           <!--  <?php if($tp): ?>
-
-           <?php $__currentLoopData = json_decode($tp->subject_teach,true); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $st): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-         <small><?php echo e($st); ?></small>
-         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-         <?php endif; ?> -->
+                           
 
                   </div>
 
@@ -1222,6 +1224,7 @@ $catx = Category::find($course->category->parent);
 
 
                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+               <?php endif; ?>
 
             </div>
          </div>

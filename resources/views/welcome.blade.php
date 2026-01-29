@@ -400,6 +400,7 @@ use Illuminate\Support\Str;
            }
            }'>
       <div class="swiper-wrapper">
+         @if(isset($slider) && is_iterable($slider))
          @foreach($slider as $sl)
          @php
          $slider_data = json_decode($sl->content);
@@ -427,7 +428,7 @@ use Illuminate\Support\Str;
             </div>
          </div>
          @endforeach
-
+         @endif
       </div>
       <div class="swiper-arrow-style-01 swiper-next swiper-next-01"><i class="bi bi-chevron-right"></i></div>
       <div class="swiper-arrow-style-01 swiper-prev swiper-prev-01"><i class="bi bi-chevron-left"></i></div>
@@ -471,7 +472,7 @@ use Illuminate\Support\Str;
             </div>
          </div>
          <div class="row justify-content-center gy-4">
-
+            @if(isset($categories) && is_iterable($categories))
             @foreach($categories as $cat)
 
             <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.1s">
@@ -482,6 +483,7 @@ use Illuminate\Support\Str;
 
 
             @endforeach
+            @endif
 
          </div>
    </section>
@@ -538,10 +540,10 @@ use Illuminate\Support\Str;
             <div class=" swiper-wrapper">
 
 
-               @if($featured_courses->count() > 0)
+               @if(isset($featured_courses) && is_iterable($featured_courses) && $featured_courses->count() > 0)
                @foreach($featured_courses as $course)
 
-               <div class="swiper-slide wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.1s">
+                <div class="swiper-slide wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.1s">
                   <div class="card hover-scale overflow-hidden hover-top">
                      <div class="position-relative hover-scale-in">
                         <a href="{{ route('courses.show', [$course->slug]) }}">
@@ -569,10 +571,10 @@ use Illuminate\Support\Str;
 
                            <?php $bd = Board::find($course->board_id); ?>
 
-<?php
-$catx = Category::find($course->category->parent);
+                          <?php
+                            $catx = Category::find($course->category->parent);
 
-?>
+                            ?>
                            @if($bd)
                            {{$bd->name}}<div class="dot"></div>
                           @else
@@ -596,7 +598,7 @@ $catx = Category::find($course->category->parent);
                      </div>
                      
                      <div class="card-footer" style="display: flex;
-    align-items: center;">
+                       align-items: center;">
 
 
                         <?php
@@ -750,7 +752,7 @@ $catx = Category::find($course->category->parent);
                "fa fa-chalkboard-user", "fa fa-video", "bi bi-microsoft-teams", "fa fa-rectangle-list", "fa fa-group-arrows-rotate", "fa fa-compress"
             );
             ?>
-
+            @if(isset($irls) && is_iterable($irls))
             @foreach($irls as $k=>$ir)
             <div class="col-md-4 col-sm-12 col-12 mb-3">
                <div class="d-flex bg-body shadow-sm p-3 rounded-3">
@@ -761,9 +763,11 @@ $catx = Category::find($course->category->parent);
                </div>
             </div>
             @endforeach
+            @endif
 
 
          </div>
+         
       </div>
 
    </section>
@@ -1003,6 +1007,7 @@ $catx = Category::find($course->category->parent);
  }
              </style>
             <div class="swiper-wrapper">
+               @if(isset($testimonials) && is_iterable($testimonials))
                @foreach($testimonials as $te)
                <div class="swiper-slide">
                   <div class="border text-center mt-5 mb-4 rounded-3">
@@ -1028,8 +1033,8 @@ $catx = Category::find($course->category->parent);
                   </div>
                </div>
                @endforeach
+               @endif
            
-
                
                <div class="swiper-pagination position-relative mt-2"></div>
             </div>
@@ -1081,10 +1086,12 @@ $catx = Category::find($course->category->parent);
                            ?>
                            <select class="form-control form-select courseCategory l1 @if($errors->has('course_id')) is-invalid @endif" required id="courseCategory">
                               <option value="">Select Course Category</option>
+                              @if(isset($cats1) && is_iterable($cats1))
                               @foreach($cats1 as $ct)
                               <option value="{{$ct->id}}">{{$ct->name}}</option>
 
                               @endforeach
+                              @endif
 
                            </select>
                            @if($errors->has('course_id'))
@@ -1173,7 +1180,7 @@ $catx = Category::find($course->category->parent);
            }
            }'>
             <div class=" swiper-wrapper">
-
+               @if(isset($tutors) && is_iterable($tutors))
                @foreach($tutors as $t)
 
                <?php
@@ -1196,7 +1203,7 @@ $catx = Category::find($course->category->parent);
 
                      @endif
 
-                     @if($tp)
+                     @if($tp && isset($tp->star_rating))
                      <br>
                      @for($i=1;$i<=$tp->star_rating;$i++)
                         <i class="bi-star-fill text-warning"></i>
@@ -1207,12 +1214,12 @@ $catx = Category::find($course->category->parent);
 
                            @endif
 
-                           <!--  @if($tp)
+                           {{--  @if($tp)
 
            @foreach(json_decode($tp->subject_teach,true) as $st)
          <small>{{$st}}</small>
          @endforeach
-         @endif -->
+         @endif --}}
 
                   </div>
 
@@ -1220,6 +1227,7 @@ $catx = Category::find($course->category->parent);
 
 
                @endforeach
+               @endif
 
             </div>
          </div>
